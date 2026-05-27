@@ -11,7 +11,7 @@
 # ~ @date 2026-03-13 12:55 America/Sao_Paulo                                           ~
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.PHONY: help up down build restart logs logs-app logs-nginx ps shell artisan composer migrate fresh seed install clean rebuild status stats test key-generate cache-clear
+.PHONY: help up down build restart logs logs-app logs-nginx ps shell artisan composer migrate fresh seed install clean rebuild status stats test key-generate cache-clear assets
 
 # Suprime mensagens de diretório em chamadas recursivas
 MAKEFLAGS += --no-print-directory
@@ -29,6 +29,8 @@ export GID := $(shell id -g)
 # Variáveis
 COMPOSE := docker compose -f compose.dev.yml
 APP_PORT ?= 8000
+NODE_IMAGE ?= node:22-alpine
+NODE_RUN := docker run --rm -v $(CURDIR):/app -w /app -u $(UID):$(GID) $(NODE_IMAGE)
 
 # Cores para output
 GREEN  := \033[0;32m
@@ -51,10 +53,16 @@ help: ## Mostra esta mensagem de ajuda
 
 ##@ Gerenciamento de Containers
 
-up: ## Inicia os containers em background
+up: ## Inicia os containers em background e gera os assets do frontend
 	@printf "$(GREEN)Iniciando containers...$(NC)\n"
 	$(COMPOSE) up -d
+	@$(MAKE) assets
 	@printf "$(GREEN)Containers iniciados\n! Aplicação rodando em: http://127.0.0.1:$(APP_PORT)$(NC)\n"
+
+assets: ## Instala dependências do npm e gera o bundle do Vite (public/build)
+	@printf "$(GREEN)Gerando assets do frontend...$(NC)\n"
+	$(NODE_RUN) sh -c "npm install && npm run build"
+	@printf "$(GREEN)Assets gerados em public/build!$(NC)\n"
 
 down: ## Para os containers
 	@printf "$(YELLOW)Parando containers...$(NC)\n"
