@@ -2,24 +2,26 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeder principal da aplicação.
+ *
+ * Orquestra a execução dos seeders específicos de usuários,
+ * colaboradores e lançamentos de ponto, nessa ordem para
+ * respeitar as dependências de chave estrangeira.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Executa os seeders na ordem correta.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            UserSeeder::class,
+            EmployeeSeeder::class,
+            TimeEntrySeeder::class,
         ]);
     }
 }
