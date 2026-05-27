@@ -3,3 +3,93 @@
 
 // Tabler (já inclui Bootstrap 5 customizado)
 @import '@tabler/core/dist/css/tabler.min.css';
+
+// Ícones do Tabler (classes ti ti-*)
+@import '@tabler/icons-webfont/dist/tabler-icons.min.css';
+
+/*
+ * Sobrescritas para o Tom Select se comportar como um .form-select
+ * do Tabler (mesma borda, mesmo background, mesma altura).
+ *
+ * O tema bootstrap5 do tom-select assume variáveis do Bootstrap
+ * que o Tabler renomeia; usamos as variáveis do Tabler para casar
+ * o visual com os demais inputs do projeto.
+ */
+.ts-wrapper {
+    .ts-control {
+        background-color: var(--tblr-bg-forms, #fff) !important;
+        border: 1px solid var(--tblr-border-color, #dadcde) !important;
+        border-radius: var(--tblr-border-radius, .375rem) !important;
+        padding: .4375rem 2.25rem .4375rem .75rem !important;
+        min-height: calc(1.4285714em + .875rem + 2px);
+        box-shadow: var(--tblr-box-shadow-input, 0 1px 1px 0 rgba(0, 0, 0, .05));
+        color: var(--tblr-body-color, #1d273b);
+        font-size: .875rem;
+        line-height: 1.4285714;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            margin-top: -.25em;
+            width: .5em;
+            height: .5em;
+            border: 1px solid var(--tblr-body-color, #1d273b);
+            border-top: 0;
+            border-left: 0;
+            transform: rotate(45deg);
+            opacity: .5;
+            pointer-events: none;
+        }
+
+        input::placeholder {
+            color: var(--tblr-secondary, #656d77);
+            opacity: .7;
+        }
+    }
+
+    &.focus .ts-control {
+        border-color: var(--tblr-primary, #066fd1) !important;
+        box-shadow: 0 0 0 .25rem rgba(var(--tblr-primary-rgb, 6, 111, 209), .25);
+    }
+
+    &.disabled .ts-control {
+        background-color: var(--tblr-bg-surface-secondary, #f7f8f9) !important;
+        cursor: not-allowed;
+    }
+}
+
+.ts-dropdown {
+    position: absolute;
+    border: 1px solid var(--tblr-border-color, #dadcde) !important;
+    border-radius: var(--tblr-border-radius, .375rem) !important;
+    background-color: var(--tblr-bg-surface, #fff) !important;
+    color: var(--tblr-body-color, #1d273b);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1), 0 2px 4px -1px rgba(0, 0, 0, .06);
+    margin-top: 2px;
+    z-index: 2000;
+
+    .option {
+        padding: .5rem .75rem;
+
+        &.active {
+            background-color: var(--tblr-primary, #066fd1) !important;
+            color: #fff !important;
+        }
+    }
+
+    .no-results {
+        padding: .5rem .75rem;
+        color: var(--tblr-secondary, #656d77);
+    }
+}
+
+/*
+ * Tabela: botão icon-only branco com ícone colorido
+ * (editar/remover seguem o padrão dos botões de exportar).
+ */
+.btn-ghost-secondary {
+    color: var(--tblr-secondary, #656d77);
+}
